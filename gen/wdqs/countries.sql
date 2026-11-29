@@ -2,6 +2,7 @@ SELECT
   ?countryLabel
   ?countryLabel_native
   ?capitalLabel
+  ?capitalLabel_native
   ?iso2
   ?tldLabel
   ?continentLabel
@@ -14,6 +15,10 @@ WHERE {
 
   OPTIONAL {
     ?country wdt:P36 ?capital.
+
+    OPTIONAL {
+      ?capital wdt:P1705 ?capitalLabel_native.
+    }
   }
 
   SERVICE wikibase:label {

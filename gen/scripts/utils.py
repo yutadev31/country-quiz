@@ -13,7 +13,7 @@ def load_json(path: str):
 def run_biome_format(path: str):
     try:
         subprocess.run(
-            ["npx", "biome", "format", "--write", path],
+            ["bunx", "biome", "format", "--write", path],
             check=True,
         )
         print(f"Formatted: {path}")

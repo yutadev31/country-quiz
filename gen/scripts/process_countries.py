@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.13
 from utils import *
 import json
 import pandas as pd
@@ -33,6 +33,7 @@ df = transform_data(
     group_key="countryLabel",
     agg_map={
         "capitalLabel": join_unique_str,
+        "capitalLabel_native": join_unique_str,
         "continentLabel": join_continents,
         "countryLabel_native": unique_list,
         "iso2": "first",
@@ -40,6 +41,7 @@ df = transform_data(
     },
     rename_map={
         "countryLabel": "name",
+        "countryLabel_native": "nameNative",
         "capitalLabel": "capital",
         "capitalLabel_native": "capitalNative",
         "continentLabel": "continent",
