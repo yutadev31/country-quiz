@@ -27,6 +27,7 @@
     "enabled": "オン",
     "disabled": "オフ",
     "remaining": "残り {{count}} 秒",
+    "elapsed": "経過時間 {{time}}",
     "progress": "{{total}}問中 {{count}}問回答",
     "correct-count": "正解 {{count}}",
     "incorrect-count": "不正解 {{count}}",

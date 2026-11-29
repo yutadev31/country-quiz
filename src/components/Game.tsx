@@ -227,7 +227,10 @@ export default function Game<T extends Record<string, string | null>>({
     correctCount,
     incorrectCount,
     timeLeft,
+    elapsedSeconds,
   } = state;
+  const elapsedTime = `${Math.floor(elapsedSeconds / 60)}:${String(elapsedSeconds % 60).padStart(2, "0")}`;
+  const isPlaying = current >= 0 && current < questions.length;
 
   const { t } = useTranslation();
   const [, setPage] = useQueryState("page");
@@ -286,6 +289,16 @@ export default function Game<T extends Record<string, string | null>>({
   }, [timeLimitSeconds, timeLeft, current, questions, stopOnMistake, dispatch]);
 
   useEffect(() => {
+    if (!isPlaying) return;
+
+    const timer = setInterval(() => {
+      dispatch({ type: "updateElapsed" });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isPlaying, dispatch]);
+
+  useEffect(() => {
     if (!showResult) return;
 
     const timer = setTimeout(() => {
@@ -300,11 +313,12 @@ export default function Game<T extends Record<string, string | null>>({
       <div className="game-header flex w-full flex-col rounded-2xl border border-blue-400/20 bg-zinc-900 px-4 py-2 text-center shadow-lg">
         <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 py-2">
           <p className="font-bold">{t("title")}</p>
-          {current >= 0 && current < questions.length && (
+          {isPlaying && (
             <>
               <p>
                 {current + 1}/{questions.length}
               </p>
+              <p className="tabular-nums">{t("game.elapsed", { time: elapsedTime })}</p>
               {timeLeft !== null && (
                 <p className={`font-bold ${timeLeft <= 3 ? "text-red-400" : ""}`}>
                   {t("game.remaining", { count: timeLeft })}
@@ -389,6 +403,9 @@ export default function Game<T extends Record<string, string | null>>({
             </p>
             <p className="mt-2 text-center text-zinc-400">
               {t("game.progress", { count: answerRecords.length, total: questions.length })}
+            </p>
+            <p className="mt-2 text-center text-zinc-400 tabular-nums">
+              {t("game.elapsed", { time: elapsedTime })}
             </p>
             <p className="mt-3 text-center text-red-300">
               {t("game.incorrect-count", { count: incorrectCount })}

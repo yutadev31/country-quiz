@@ -172,7 +172,8 @@ export default function GamePage() {
         key={randomSeed}
         randomSeed={randomSeed}
         onRestart={() => {
-          setRandomSeed(Math.floor(Math.random() * 4096));
+          const nextSeed = Math.floor(Math.random() * 4096);
+          setRandomSeed(nextSeed === randomSeed ? (nextSeed + 1) % 4096 : nextSeed);
         }}
         items={items}
         questionField={questionField}
